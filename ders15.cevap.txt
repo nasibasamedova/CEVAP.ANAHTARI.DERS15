@@ -1,0 +1,37 @@
+import random
+
+kurban_listesi = []
+kurtulanlar = []
+infaz_edilen = ""
+
+for i in range(6):
+    sec = input('Seçilecek mahkumun ismini oku: ')
+    print("{} sahneye çıkarıldı".format(sec))
+    kurban_listesi.append(sec)
+
+silah_patladı = False
+sayac = 1
+r = random.randint(1, 6)
+
+print("SS subayı silahını çıkarttı ve rus ruleti için hazırladı.")
+
+while silah_patladı == False:
+
+    if sayac == r:
+        print("BOOMM .... {}. kişi öldü".format(sayac))
+        silah_patladı = True
+        infaz_edilen = kurban_listesi[sayac - 1]
+
+        # Geri kalanları kurtulanlara ekle
+        for i in range(sayac, 6):
+            kurtulanlar.append(kurban_listesi[i])
+
+    else:
+        print("Tıkkkkk {}. kişi kurtuldu sıra {}. kişide".format(sayac, sayac + 1))
+        kurtulanlar.append(kurban_listesi[sayac - 1])
+        sayac += 1
+
+print("Kurtulanlar:", kurtulanlar)
+print("Ölen kişi:", infaz_edilen)
+
+NASİBA SAMEDOVA
